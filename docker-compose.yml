@@ -1,0 +1,15 @@
+services:
+  acpview:
+    build: .
+    container_name: acpview
+    restart: unless-stopped
+    ports:
+      - "${ACPVIEW_PORT:-5199}:5199"
+    environment:
+      # open-terminal instance the viewer proxies (token is mandatory)
+      OPENTERMINAL_URL: ${OPENTERMINAL_URL:-https://maki.noon-sangak.com}
+      OPENTERMINAL_API_TOKEN: ${OPENTERMINAL_API_TOKEN:?OPENTERMINAL_API_TOKEN is required}
+      # command used for the "Local maki" source (must exist inside the container)
+      LOCAL_ACP_COMMAND: ${LOCAL_ACP_COMMAND:-maki acp}
+      ACPVIEW_PORT: 5199
+      ACPVIEW_HOST: 0.0.0.0

@@ -1,0 +1,28 @@
+{
+  "name": "acpview",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only viewer for ACP (Agent Client Protocol) agent sessions, backed by open-terminal or a local stdio ACP agent.",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server/index.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/solid-virtual": "^3.13.12",
+    "dompurify": "^3.3.0",
+    "marked": "^16.4.1",
+    "solid-js": "^1.9.9",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-solid": "^2.11.10"
+  }
+}
